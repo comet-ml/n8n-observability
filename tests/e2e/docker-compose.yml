@@ -1,6 +1,7 @@
 services:
   n8n-e2e:
-    image: n8nio/n8n:latest
+    # n8n 2.x registers its own global OTel APIs, so this package's spans are never exported there.
+    image: n8nio/n8n:1.123.105
     environment:
       NODE_PATH: "/home/node/node_modules"
       OTEL_EXPORTER_OTLP_ENDPOINT: "https://www.comet.com/opik/api/v1/private/otel"
